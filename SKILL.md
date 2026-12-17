@@ -20,6 +20,8 @@ Rode tudo de dentro da pasta `edit/` do projeto. No Windows, troque `python3` po
 - planos de banco, se precisar;
 - fechamento e trilha.
 
+Cada letreiro mostra o que diz: "prato saindo da cozinha" pede a cozinha, "a mesa esperando a gente" pede a mesa vazia. Antes de aceitar os takes que o card indica, monte uma folha de contato da captação inteira (inclusive `NOVOS MATERIAIS`, com os vídeos de celular da cozinha) e confira se o take já apareceu em outro Reels.
+
 Espere o OK antes de editar, porque refazer render custa caro. Numa série, nenhuma fala se repete entre os Reels.
 
 **1. Projeto novo.** Rode `python3 <skill>/scripts/projeto_novo.py "<pasta do projeto>"`. Ele cria `edit/` com os scripts em `edit/src`, as fontes em `edit/fontes` e a pasta `POSTAR/`. O modelo de linha do tempo vai para `edit/src/edl.py` com os 3 Reels de Natal aprovados como exemplo.

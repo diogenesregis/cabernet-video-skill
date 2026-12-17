@@ -4,7 +4,7 @@
 import sys, subprocess, os
 sys.path.insert(0, 'src')
 from edl import PLANOS, FPS, f
-from comum import interpola, fps_de as _fps
+from comum import interpola, tira_pretos, fps_de as _fps
 FR = '30000/1001'
 def run(a):
     r = subprocess.run(a, capture_output=True, text=True)
@@ -40,6 +40,8 @@ def roda(p):
         run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{p['t0']:.3f}", '-i', p['src'], '-t', f'{dur_src + 0.25:.3f}', '-vf', ','.join(cobre(p, 1440, 2560) + ['format=yuv420p']),
              '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '8', src1])
         p['_interp'] = interpola(src1, src2, fator, n)
+        k = tira_pretos(src2)   # interp as vezes abre com quadro preto
+        if k: p['_interp'] += f' (-{k} preto)'
         vf = ','.join(cobre({}) + geo(p, dur) + ['setsar=1', 'format=yuv420p'])
         run(['ffmpeg', '-v', 'error', '-y', '-i', src2, '-vf', vf, '-frames:v', str(n), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '10', '-r', FR, out])
     else:

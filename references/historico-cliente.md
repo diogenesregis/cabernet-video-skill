@@ -60,6 +60,14 @@ Erros pegos na revisão do Natal, que valem pra sempre:
 - troca de legenda até 0,9 s antes da fala → `tempos_leg.py`;
 - take de som baixo (10 dB a menos) → medir e trocar pelo take mais alto.
 
+## P2 "Um minutinho de Cab" (dez/2026): só imagem, texto da redatora
+- O card indicava takes em que o texto não batia com a imagem: "prato saindo da cozinha" sobre o prato já na mesa e "a mesa que parece estar sempre esperando a gente" sobre a entrada, sem mesa. A versão refeita usou:
+  - o rolinho sendo finalizado na cozinha (iPhone `IMG_9749`, pasta `NOVOS MATERIAIS`), o mesmo prato que aparece depois no garfo e no sorriso;
+  - a taça pousada por uma mão no balcão (`C4955`) no lugar da taça parada;
+  - a mesa da calçada vazia (`C4966`) e, no corte seguinte, com a câmera parada, ela já sentada com duas taças, fechando com "SE DEU VONTADE, TÁ NA HORA DE VIR.".
+- A mesa vista de cima que se enche de pratos (`C4967`–`C4969`) e o bartender de avental vermelho (`C4985`–`C4987`) abrem e recheiam o Reels da Confra: não repetir no mesmo mês.
+- Montagem que acelera (planos de 3 batidas, depois 2) e para na mesa vazia: o contraste de ritmo faz a frase final pesar.
+
 ## Pessoas
 O apresentador é chamado de Rafa no set. Em letreiros da Confra apareceram Pablo, Xandão (drinks) e Jana. Confirme com quem pediu o vídeo antes de pôr nome na tela.
 

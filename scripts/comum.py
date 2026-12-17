@@ -66,6 +66,24 @@ def _rife():
         if c and os.path.exists(c): return c
     return None
 
+def tira_pretos(arq, limite=0.35):
+    """O interp do Mac as vezes devolve o 1o quadro PRETO e o 2o misturado com o preto (P2 do Cab, 17/12/2026: piscada
+    preta no corte dos drinks). Corta do comeco os quadros bem mais escuros que o resto. O trecho de entrada ja vem com
+    0,25 s de sobra, entao a contagem de quadros continua fechando. Devolve quantos cortou."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', arq, '-vf', 'scale=64:112', '-frames:v', '10', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True)
+    a = np.frombuffer(r.stdout, np.uint8)
+    if a.size < 64 * 112 * 5: return 0
+    m = a[:a.size // (64 * 112) * 64 * 112].reshape(-1, 64 * 112).mean(1)
+    ref = float(np.median(m[3:]))
+    k = 0
+    while k < 4 and m[k] < ref * (1 - limite): k += 1
+    if k:
+        tmp = arq + '.tmp.mov'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', arq, '-vf', f"select='gte(n,{k})',setpts=N/(30000/1001)/TB", '-r', '30000/1001',
+                        '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '8', '-pix_fmt', 'yuv420p', tmp], check=True)
+        os.replace(tmp, arq)
+    return k
 def interpola(src1, src2, fator, n_saida):
     """gera src2 (29,97 qps) com n_saida quadros a partir de src1, criando quadros intermediarios.
     fator = quadros de saida por quadro de entrada (2,0 = camera lenta 50%; 1,25 = 24->29,97 sem engasgo)."""

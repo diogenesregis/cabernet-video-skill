@@ -20,7 +20,7 @@ Pra conferir texto em pontos escolhidos: `python3 src/folha_qa.py final_R1_v1.mp
 ## 2. O que precisa estar certo
 
 **Números**
-- `quadros obtidos = esperados`; **zero quadro repetido** em plano de câmera (quadro repetido = engasgo).
+- `quadros obtidos = esperados`; **zero quadro repetido** em plano de câmera (quadro repetido = engasgo). Em plano de câmera parada (mesa vazia, fachada) a compressão faz o `revisa.py` acusar "repetidos" sem haver: confira o `planos/ID_cru.mov`; se lá a diferença entre quadros vizinhos nunca chega a zero, está certo.
 - Áudio final: −14 LUFS (±0,5), pico ≤ −0,9 dBFS. No `mix.py`, cada fala dá voz ≈ −16 e trilha ≈ −31/−33 LUFS (15–17 LU abaixo).
 - Cartela de 3 palavras ou mais fica no ar 1,6 s + 0,22 s por palavra (mínimo 3 s, máximo 4,2 s). O aviso "CURTA" pode ser ignorado só pra batida no ritmo da música (1–3 palavras gigantes) ou pra letreiro que repete a fala no instante em que ela é dita.
 
@@ -31,7 +31,8 @@ Pra conferir texto em pontos escolhidos: `python3 src/folha_qa.py final_R1_v1.mp
 
 **Imagem**
 - Em cada emenda, o rosto de quem fala sai até 0,14 s depois da última palavra e ninguém aparece mexendo a boca calado.
-- A cor é a mesma em todos os planos: banco de imagem não pode destoar claro, esbranquiçado ou frio.
+- A cor é a mesma em todos os planos: banco de imagem não pode destoar claro, esbranquiçado ou frio. Dois planos da mesma câmera parada emendados (antes e depois de alguém chegar) usam a mesma LUT: copie o `.cube` do primeiro pro segundo antes do `monta.py cor`.
+- Nenhuma piscada preta nas emendas. O interp do Mac às vezes abre o plano lento com um quadro preto; o `planos.py` corta sozinho e avisa "(-2 preto)" no log, mas confira a folha de emendas.
 - Texto: nada sobre a interface (zonas vermelhas), nada sobre objeto claro (papel, guardanapo, taça), nada cobrindo rosto. A palavra vermelha precisa de fundo escuro.
 - Produto, logo e sacola aparecem inteiros. Recorte que acompanha câmera deslizando não perde o assunto no fim do plano.
 
@@ -39,6 +40,7 @@ Pra conferir texto em pontos escolhidos: `python3 src/folha_qa.py final_R1_v1.mp
 - Onde está o objeto e quem segura. Nenhum plano volta no tempo (ex.: garrafa que já entrou na sacola não reaparece na mão).
 - Cada fala acrescenta uma ideia nova; nenhuma palavra-chave se repete em falas seguidas e nenhuma fala se repete entre os Reels da série.
 - O gancho se entende sem som (texto ou imagem) nos primeiros 2–3 s.
+- Cada letreiro bate com a imagem que está embaixo dele. Se a captação não tem a imagem, troque o plano antes de trocar o texto da redatora.
 
 ## 3. Se algo falhar
 
