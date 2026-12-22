@@ -5,9 +5,11 @@ Peça ao Claude: "prepara meu computador pra skill cabernet-video". Ele segue es
 ## Windows 10/11
 1. **Python 3.11 ou mais novo:** `winget install Python.Python.3.12`. Depois feche e abra o terminal.
 2. **ffmpeg completo:** `winget install Gyan.FFmpeg`. Confira com `ffmpeg -version`; precisa ter `zscale` e `libx264`.
-3. **Bibliotecas:** `python -m pip install numpy scipy pillow keyring faster-whisper`.
-   - Com placa NVIDIA, o Whisper usa a placa sozinho (ficará muito mais rápido). Sem ela, roda no processador; basta, porque os trechos são curtos.
+3. **Bibliotecas e teste:** `python "%USERPROFILE%\.claude\skills\cabernet-video\scripts\prepara_pc.py"` (no Git Bash: `python ~/.claude/skills/cabernet-video/scripts/prepara_pc.py`).
+   - Instala o que falta (`numpy scipy pillow keyring faster-whisper`), confere o ffmpeg e a chave do Magnific e testa o Whisper de verdade. Só siga quando terminar em `TUDO PRONTO`; se disser `FALTA`, a linha traz o comando que resolve.
+   - Com placa NVIDIA, o Whisper usa a placa (bem mais rápido). Se a placa não abrir, ou se faltarem as bibliotecas da CUDA, ele cai sozinho pro processador; basta, porque os trechos são curtos.
    - O modelo `large-v3` (~3 GB) baixa sozinho no primeiro uso.
+   - O som vai pro Whisper já lido pelo ffmpeg: o faster-whisper 1.2.1 não abre arquivo com o PyAV 19 (erro `metadata_errors`, 22/12/2026).
 4. **Câmera lenta com quadros novos (recomendado):** baixe o **RIFE** (`rife-ncnn-vulkan`, versão Windows, grátis) na página oficial do projeto no GitHub (nihui/rife-ncnn-vulkan, aba Releases). Descompacte em `C:\ferramentas\rife` e crie a variável de ambiente `RIFE=C:\ferramentas\rife\rife-ncnn-vulkan.exe`. Sem o RIFE, os scripts usam o ffmpeg, que gera mais artefato em movimento rápido.
 5. **Chave do Magnific:** `python -m keyring set magnific-api-key cab` e cole a chave quando pedir. Ela fica no Gerenciador de Credenciais do Windows.
 6. **Acentos no terminal:** se aparecer caractere estranho, rode `setx PYTHONUTF8 1` e abra o terminal de novo.
@@ -28,7 +30,6 @@ Archivo e Montserrat Regular vêm na skill (`assets/fontes`, licença livre OFL)
 ```
 python <pasta-da-skill>/scripts/projeto_novo.py "C:\Videos\CAB TESTE"
 cd "C:\Videos\CAB TESTE\edit"
-python -c "import sys; sys.path.insert(0,'src'); import comum; print('ok', comum.WIN)"
 python src/magnific.py musica "samba"
 ```
-Os resultados de busca do Magnific aparecem na tela. Se aparecerem, está tudo pronto.
+Os resultados de busca do Magnific aparecem na tela. Se aparecerem, está tudo pronto (o `prepara_pc.py` já testou o Whisper).

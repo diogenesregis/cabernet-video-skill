@@ -7,7 +7,7 @@ description: Edição de vídeos do Cabernet Butiquim (@cabernetbutiquim, "Cab",
 
 O Cab cuida muito da consistência: cada vídeo novo é comparado com os Reels que já estão no perfil, e o que destoa volta pra ajuste. Tudo nesta skill foi medido nos Reels deles e aprovado em entregas reais: a Confra da Firma (dez/2026) e os 3 Reels de Natal (dez/2026). Siga o padrão à risca na forma e invista a criatividade no conceito: cada Reels pede uma ideia que organize tudo e um dispositivo próprio (ex.: o "3 MIN / 8 MIN / 15 MIN" da luta com o papel de presente). Criatividade aqui é ideia e ritmo, não efeito a mais.
 
-Os scripts rodam no Windows e no Mac. Instalação de uma vez só: `references/instalacao.md`.
+Os scripts rodam no Windows e no Mac. Instalação de uma vez só: `references/instalacao.md`. Depois de instalar ou atualizar a skill, rode `python <skill>/scripts/prepara_pc.py` até dar `TUDO PRONTO`.
 
 ## Fluxo de trabalho
 

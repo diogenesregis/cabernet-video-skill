@@ -44,16 +44,44 @@ def transcreve(wav, prompt=None):
         return ws, r['text'].strip()
     except ImportError:
         pass
-    from faster_whisper import WhisperModel
-    if 'fw' not in _modelo:
-        try:
-            _modelo['fw'] = WhisperModel('large-v3', device='cuda', compute_type='float16')
-        except Exception:
-            _modelo['fw'] = WhisperModel(os.environ.get('WHISPER_MODELO', 'large-v3'), device='cpu', compute_type='int8')
-    segs, _ = _modelo['fw'].transcribe(wav, language='pt', word_timestamps=True, initial_prompt=prompt, vad_filter=False)
-    segs = list(segs)
+    som = som_16k(wav)
+    op = dict(language='pt', word_timestamps=True, initial_prompt=prompt, vad_filter=False)
+    try:
+        segs = list(_whisper_pc().transcribe(som, **op)[0])
+    except Exception as e:
+        if _modelo.get('disp') == 'cpu': raise
+        # placa NVIDIA sem as bibliotecas da CUDA (cuBLAS/cuDNN): o erro so aparece aqui, na hora de transcrever
+        print('a placa de video falhou no Whisper, vai pelo processador:', str(e)[:160], file=sys.stderr)
+        segs = list(_whisper_pc(so_cpu=True).transcribe(som, **op)[0])
     ws = [(w.start, w.end, w.word.strip()) for s in segs for w in (s.words or [])]
     return ws, ' '.join(s.text.strip() for s in segs)
+
+def som_16k(arq):
+    """som do arquivo lido pelo ffmpeg (mono, 16 kHz, float32), no formato que o faster-whisper aceita direto.
+    O faster-whisper 1.2.1 nao abre arquivo com o PyAV 19 (TypeError: open() got an unexpected keyword argument
+    'metadata_errors', 22/12/2026); passando o som ja lido, ele nem chama o PyAV."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', arq, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True)
+    som = np.frombuffer(r.stdout, np.float32).copy()
+    if not som.size:
+        raise SystemExit(f'nao consegui ler o som de {arq}: ' + r.stderr.decode('utf-8', 'replace')[-300:])
+    return som
+
+def _whisper_pc(so_cpu=False):
+    """modelo do faster-whisper, carregado uma vez: placa NVIDIA se ela responder, senao o processador (int8)."""
+    if 'fw' in _modelo and not (so_cpu and _modelo['disp'] != 'cpu'): return _modelo['fw']
+    from faster_whisper import WhisperModel
+    nome = os.environ.get('WHISPER_MODELO', 'large-v3')
+    if not so_cpu:
+        try:
+            import ctranslate2
+            if ctranslate2.get_cuda_device_count():
+                _modelo['fw'], _modelo['disp'] = WhisperModel(nome, device='cuda', compute_type='float16'), 'cuda'
+                return _modelo['fw']
+        except Exception as e:
+            print('a placa de video nao abriu o Whisper, vai pelo processador:', str(e)[:160], file=sys.stderr)
+    _modelo['fw'], _modelo['disp'] = WhisperModel(nome, device='cpu', compute_type='int8'), 'cpu'
+    return _modelo['fw']
 
 def fps_de(src):
     s = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', src],

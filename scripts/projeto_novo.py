@@ -10,7 +10,7 @@ os.makedirs(os.path.join(proj, 'POSTAR'), exist_ok=True)
 src = os.path.join(SK, 'scripts')
 for n in os.listdir(src):
     a, b = os.path.join(src, n), os.path.join(ed, 'src', n)
-    if n in ('projeto_novo.py', '__pycache__'): continue
+    if n in ('projeto_novo.py', 'prepara_pc.py', '__pycache__'): continue
     if n == 'edl_modelo.py':
         b = os.path.join(ed, 'src', 'edl.py')
         if os.path.exists(b): continue
